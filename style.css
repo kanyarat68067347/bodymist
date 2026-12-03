@@ -1,0 +1,219 @@
+/* Body Scent : ธีมหลักสำหรับทุกหน้า */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500&family=Noto+Serif+Thai:wght@300;400;500&display=swap');
+
+:root {
+  --white: #fffdf9;
+  --cream: #f6f1e8;
+  --beige: #d9ccb8;
+  --beige-dark: #8c7a64;
+  --ink: #2f2a24;
+  --muted: #6f655a;
+  --gold: #b08d57;
+  --line: rgba(47, 42, 36, 0.18);
+
+  --fresh: #2f5d46;
+  --sweet: #85649a;
+  --confident: #3d4a5c;
+  --romance: #c9767a;
+
+  --serif: 'Cormorant Garamond', 'Noto Serif Thai', serif;
+  --sans: 'Noto Sans Thai', sans-serif;
+
+  --space-s: 1rem;
+  --space-m: 2rem;
+  --space-l: 4rem;
+  --space-xl: 7rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.8;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ตัวอักษร */
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.35; }
+h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); letter-spacing: 0.03em; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+h3 { font-size: 1.35rem; }
+p { color: var(--muted); }
+.eyebrow {
+  color: var(--beige-dark);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* โครงสร้าง */
+.container { width: min(1140px, 100% - 3rem); margin-inline: auto; }
+.section { padding-block: var(--space-xl); }
+.section--cream { background: var(--cream); }
+.section-header { text-align: center; margin-bottom: var(--space-l); }
+.section-header h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: var(--space-s) auto 0;
+  background: var(--gold);
+}
+
+/* แถบเมนู */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-s);
+  padding-block: 1.25rem;
+}
+.logo { font-family: var(--serif); font-size: 1.6rem; letter-spacing: 0.12em; }
+.nav-links { display: flex; gap: var(--space-m); list-style: none; font-size: 0.9rem; }
+.nav-links a:hover { color: var(--gold); }
+
+/* ส่วนเปิดหน้า */
+.hero { background: var(--cream); text-align: center; padding-block: var(--space-xl); }
+.hero p { max-width: 34rem; margin: var(--space-s) auto var(--space-m); }
+
+/* ปุ่ม */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2.25rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 400 0.85rem var(--sans);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn:hover { background: var(--ink); color: var(--white); }
+.btn--gold { border-color: var(--gold); }
+.btn--gold:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ตัวกรองสินค้า */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: var(--space-l);
+}
+.filter-btn {
+  padding: 0.5rem 1.4rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 300 0.85rem var(--sans);
+  cursor: pointer;
+}
+.filter-btn:hover, .filter-btn.active { border-color: var(--gold); }
+
+/* การ์ดสินค้า */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-s);
+  border: 1px solid var(--line);
+  background: var(--white);
+  text-align: center;
+  transition: border-color 0.3s;
+}
+.product-card:hover { border-color: var(--gold); }
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--cream);
+  margin-bottom: 1.5rem;
+}
+.product-card h3::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin: 0.75rem auto;
+  background: var(--mood, var(--gold));
+}
+.product-card p { font-size: 0.875rem; }
+.product-meta { color: var(--beige-dark); font-size: 0.8rem; letter-spacing: 0.1em; }
+.price { font-family: var(--serif); font-size: 1.5rem; margin-block: var(--space-s); }
+.product-card .btn { margin-top: auto; }
+
+/* สี mood : ใช้เฉพาะจุดเล็กๆ */
+.mood-fresh { --mood: var(--fresh); }
+.mood-sweet { --mood: var(--sweet); }
+.mood-confident { --mood: var(--confident); }
+.mood-romance { --mood: var(--romance); }
+.mood-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--mood, var(--gold));
+}
+
+/* ฟอร์มสั่งซื้อ */
+.form { display: grid; gap: 1.5rem; width: 100%; max-width: 34rem; margin-inline: auto; }
+.form label { display: grid; gap: 0.4rem; font-size: 0.85rem; }
+.form input, .form select, .form textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 300 1rem var(--sans);
+}
+.form textarea { min-height: 7rem; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.btn:focus-visible, .filter-btn:focus-visible, a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.form-message { text-align: center; font-size: 0.9rem; }
+
+/* ท้ายหน้า */
+.site-footer {
+  padding-block: var(--space-l);
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* มือถือ */
+@media (max-width: 640px) {
+  :root { --space-l: 2.75rem; --space-xl: 4.5rem; }
+  .container { width: calc(100% - 2rem); }
+  .nav { flex-direction: column; }
+  .nav-links { gap: 1.25rem; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
+  .product-card { padding: 0.65rem; }
+  .product-card h3 { font-size: 1.05rem; }
+  .product-card .btn { padding-inline: 0.5rem; width: 100%; }
+}
+@media (max-width: 380px) {
+  .product-grid { grid-template-columns: 1fr; }
+}

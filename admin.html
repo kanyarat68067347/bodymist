@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการคำสั่งซื้อ — Body Scent</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* จัดรูปแบบตารางให้เข้ากับธีมเส้นขอบบางของ style.css และรองรับจอมือถือ */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+    #ordersTable {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    #ordersTable th,
+    #ordersTable td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    #ordersTable th {
+      background: var(--cream);
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    #ordersTable tbody tr:last-child td {
+      border-bottom: none;
+    }
+    #ordersTable tbody tr:hover {
+      background: rgba(246, 241, 232, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">BODY SCENT</a>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="product.html">สินค้าทั้งหมด</a></li>
+        <li><a href="admin.html">รายการสั่งซื้อ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Order Management</span>
+          <h2>รายการคำสั่งซื้อ</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table id="ordersTable">
+            <thead>
+              <tr>
+                <th>วันเวลา</th>
+                <th>ชื่อลูกค้า</th>
+                <th>เบอร์โทร/Line</th>
+                <th>รายการสินค้า</th>
+                <th>จำนวนเงินรวม</th>
+                <th>หมายเหตุ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Body Scent. เติมเสน่ห์ความหอมที่ใช่ ในทุกความรู้สึกของคุณ</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

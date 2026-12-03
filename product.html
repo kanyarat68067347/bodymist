@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สินค้าทั้งหมด — Body Scent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">BODY SCENT</a>
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="product.html">สินค้าทั้งหมด</a></li>
+        <li><a href="order.html">สั่งซื้อสินค้า</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Our Collection</span>
+          <h2>สินค้าทั้งหมด</h2>
+        </div>
+
+        <!-- script.js จะสร้างปุ่มกรองและเติมคลาส .filters ให้อัตโนมัติ -->
+        <div id="filter-bar"></div>
+
+        <!-- script.js จะดึง products.json มาสร้างการ์ดสินค้าและเติมคลาส .product-grid ให้อัตโนมัติ -->
+        <div id="product-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Body Scent. เติมเสน่ห์ความหอมที่ใช่ ในทุกความรู้สึกของคุณ</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
